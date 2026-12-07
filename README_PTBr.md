@@ -255,7 +255,9 @@ O RickAutoJS organiza o trabalho dos agentes por meio de instruções, procedime
 
 ## Fluxograma da hierarquia
 
-Os nove agentes obrigatórios aparecem em amarelo.
+Os nove agentes obrigatórios aparecem em amarelo. Cada comandante tem seu próprio diagrama, com os especialistas agrupados por área.
+
+### Visão geral
 
 ```mermaid
 flowchart TD
@@ -265,60 +267,104 @@ flowchart TD
     M --> H["Hive<br/>execução paralela"]
     M --> A["Audit<br/>auditoria independente"]
 
-    I --> GI
-    S --> GS
-    H --> GH
+    classDef obrig fill:#fde68a,stroke:#b45309,color:#000
+    class M,I,S,H,A obrig
+```
 
-    subgraph GI["Especialistas do Intel"]
-        x_scope["scope: escopo"]
-        x_criteria["criteria: critérios"]
-        x_discovery["discovery: premissas e riscos"]
-        x_blueprint["blueprint: ADR sistêmico"]
-        x_bounded["bounded: ADR DDD"]
-        x_threat["threat: ADR ameaças"]
-        x_unit["unit: testes unitários RED"]
-        x_probe["probe: testes de API RED"]
-        x_lens["lens: testes E2E RED"]
-        x_onion["onion: Clean Architecture"]
-        x_domain["domain: núcleo de domínio"]
-        x_slice["slice: Feature-Sliced Design"]
-        x_repo["repo: Repository Pattern"]
+### Intel e seus especialistas
+
+```mermaid
+flowchart TD
+    I["Intel<br/>planejamento e TDD RED"]
+
+    subgraph g_prod["Produto"]
+        direction TB
+        x_scope["scope: escopo"] ~~~ x_criteria["criteria: critérios"] ~~~ x_discovery["discovery: premissas e riscos"]
     end
 
-    subgraph GS["Especialistas do Scout"]
-        x_dataarch["dataarch: ADR de dados"]
-        x_scale["scale: ADR de plataforma"]
-        x_forge["forge: workspaces e build"]
-        x_schema["schema: DDL e migrações"]
-        x_bridge["bridge: conexão e pool"]
-        x_orm["orm: ORM"]
-        x_landing["landing: interface pública"]
-        x_admin["admin: administração"]
-        x_portal["portal: contratante"]
-        x_tokens["tokens: design system"]
-        x_screen["screen: especificação de telas"]
+    subgraph g_adr["ADRs"]
+        direction TB
+        x_blueprint["blueprint: ADR sistêmico"] ~~~ x_bounded["bounded: ADR DDD"] ~~~ x_threat["threat: ADR ameaças"]
     end
 
-    subgraph GH["Especialistas do Hive"]
-        x_core["core: casos de uso"]
-        x_pulse["pulse: rotas HTTP"]
-        x_contract["contract: OpenAPI"]
-        x_mapper["mapper: DTOs"]
-        x_adapter["adapter: adaptador de front-end"]
-        x_style["style: estilização"]
-        x_clean["clean: Clean Code"]
-        x_solid["solid: SOLID"]
-        x_shield["shield: segurança de design"]
-        x_sentry["sentry: análise estática"]
-        x_guard["guard: IAM e acesso"]
-        x_breach["breach: testes dinâmicos"]
-        x_scribe["scribe: README, changelog e visão do sistema"]
-        x_manual["manual: referência de API"]
-        x_guide["guide: onboarding"]
+    subgraph g_red["Testes RED"]
+        direction TB
+        x_unit["unit: testes unitários RED"] ~~~ x_probe["probe: testes de API RED"] ~~~ x_lens["lens: testes E2E RED"]
     end
+
+    subgraph g_fron["Fronteiras e domínio"]
+        direction TB
+        x_onion["onion: Clean Architecture"] ~~~ x_slice["slice: Feature-Sliced Design"] ~~~ x_domain["domain: núcleo de domínio"] ~~~ x_repo["repo: Repository Pattern"]
+    end
+
+    I --> g_prod & g_adr & g_red & g_fron
 
     classDef obrig fill:#fde68a,stroke:#b45309,color:#000
-    class M,I,S,H,A,x_scope,x_criteria,x_discovery,x_shield obrig
+    class I,x_scope,x_criteria,x_discovery obrig
+```
+
+### Scout e seus especialistas
+
+```mermaid
+flowchart TD
+    S["Scout<br/>validação de premissas"]
+
+    subgraph g_dados["Dados"]
+        direction TB
+        x_schema["schema: DDL e migrações"] ~~~ x_bridge["bridge: conexão e pool"] ~~~ x_orm["orm: ORM"] ~~~ x_dataarch["dataarch: ADR de dados"]
+    end
+
+    subgraph g_ui["Interfaces"]
+        direction TB
+        x_landing["landing: interface pública"] ~~~ x_admin["admin: administração"] ~~~ x_portal["portal: contratante"]
+    end
+
+    subgraph g_dsg["Design de front-end"]
+        direction TB
+        x_tokens["tokens: design system"] ~~~ x_screen["screen: especificação de telas"]
+    end
+
+    subgraph g_plat["Plataforma"]
+        direction TB
+        x_forge["forge: workspaces e build"] ~~~ x_scale["scale: ADR de plataforma"]
+    end
+
+    S --> g_dados & g_ui & g_dsg & g_plat
+
+    classDef obrig fill:#fde68a,stroke:#b45309,color:#000
+    class S obrig
+```
+
+### Hive e seus especialistas
+
+```mermaid
+flowchart TD
+    H["Hive<br/>execução paralela"]
+
+    subgraph g_back["Back-end"]
+        direction TB
+        x_core["core: casos de uso"] ~~~ x_pulse["pulse: rotas HTTP"] ~~~ x_contract["contract: OpenAPI"] ~~~ x_mapper["mapper: DTOs"] ~~~ x_adapter["adapter: adaptador de front-end"]
+    end
+
+    subgraph g_refa["Refatoração"]
+        direction TB
+        x_style["style: estilização"] ~~~ x_clean["clean: Clean Code"] ~~~ x_solid["solid: SOLID"]
+    end
+
+    subgraph g_seg["Segurança"]
+        direction TB
+        x_shield["shield: segurança de design"] ~~~ x_sentry["sentry: análise estática"] ~~~ x_guard["guard: IAM e acesso"] ~~~ x_breach["breach: testes dinâmicos"]
+    end
+
+    subgraph g_doc["Documentação"]
+        direction TB
+        x_scribe["scribe: README, changelog e visão do sistema"] ~~~ x_manual["manual: referência de API"] ~~~ x_guide["guide: onboarding"]
+    end
+
+    H --> g_back & g_refa & g_seg & g_doc
+
+    classDef obrig fill:#fde68a,stroke:#b45309,color:#000
+    class H,x_shield obrig
 ```
 
 ## Fluxograma da missão
