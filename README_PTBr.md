@@ -1,0 +1,351 @@
+# RickAutoJS
+
+[English](README.md) | **Português (Brasil)**
+
+O RickAutoJS é um projeto que organiza 44 agentes de IA especializados para trabalhar em conjunto no desenvolvimento de software, seguindo práticas de engenharia como definição de escopo, planejamento, arquitetura, TDD, refatoração, segurança e auditoria independente.
+
+A proposta é distribuir as responsabilidades entre agentes especializados, em vez de concentrar todo o desenvolvimento em um único assistente. O trabalho é conduzido por etapas, com critérios de aceitação definidos, decisões técnicas documentadas e aprovação do usuário nos pontos que exigem sua intervenção.
+
+O projeto é compatível com **Codex** e **Claude Code** (app e CLI), utilizando a mesma base de agentes e skills.
+
+## Para que serve
+
+O RickAutoJS foi pensado para demandas que exigem planejamento, controle e rastreabilidade, como o desenvolvimento de funcionalidades, novos módulos, integrações ou refatorações que envolvam riscos.
+
+O fluxo de trabalho segue algumas práticas de engenharia de software:
+
+- **Definição de escopo:** requisitos e critérios de aceitação são estabelecidos antes do início da implementação.
+- **TDD:** os testes são escritos antes do código e devem falhar pelo motivo esperado antes que a implementação seja iniciada.
+- **Decisões arquiteturais:** decisões técnicas relevantes são registradas em ADRs, mantendo o histórico e a justificativa das escolhas realizadas.
+- **Segurança:** a análise de segurança faz parte do processo de desenvolvimento, desde a modelagem de ameaças até a revisão de código e dos controles de acesso.
+- **Auditoria independente:** os agentes responsáveis pela implementação não aprovam o próprio trabalho.
+- **Gates de validação:** etapas dependentes não podem avançar enquanto houver gates pendentes, reprovados ou sem evidências suficientes.
+
+Para ajustes simples ou correções pontuais, o uso convencional de um assistente de código costuma ser suficiente. Não há necessidade de mobilizar toda essa estrutura para uma alteração de poucas linhas.
+
+## Como começar
+
+Os agentes devem ser instalados no próprio projeto em que serão utilizados. Para isso, copie os arquivos e diretórios correspondentes à plataforma para a raiz do projeto.
+
+| Plataforma | Arquivos e diretórios | Como iniciar |
+|---|---|---|
+| Codex | `AGENTS.md`, `STRUCTURE.md`, `.codex/` e `.agents/` | Abra o diretório no Codex e marque o projeto como confiável para permitir a execução dos hooks. |
+| Claude Code | `CLAUDE.md`, `.claude/`, `AGENTS.md` e `STRUCTURE.md` | Execute `claude --agent marshal` na raiz do projeto. |
+
+Caso o projeto já possua um arquivo `AGENTS.md` ou `CLAUDE.md`, incorpore as novas instruções ao conteúdo existente em vez de sobrescrevê-lo.
+
+O `STRUCTURE.md` define em quais pastas os agentes gravam planos, requisitos, ADRs, especificações, pareceres e evidências, e qual agente é titular de cada artefato. Se o projeto já tem uma convenção de pastas, ajuste o arquivo para refletir essa convenção; assim não é preciso informar os locais no prompt.
+
+### Pré-requisitos
+
+- Codex ou Claude Code instalado.
+- Node.js para execução dos hooks de registro.
+- Python 3.11 ou superior, necessário apenas para regenerar a configuração do Claude Code.
+
+## Exemplo de uso
+
+Ao iniciar uma sessão, descreva a demanda ao Marshal, agente responsável pela coordenação do trabalho.
+
+Por exemplo:
+
+> Quero implementar um cadastro de clientes no painel de administração, com e-mail único e listagem paginada.
+
+A partir dessa solicitação, o fluxo previsto nas instruções dos agentes é o seguinte:
+
+1. **Produto:** levantamento do escopo, elaboração das histórias, definição dos critérios de aceitação e identificação de ambiguidades e riscos. Questões que dependem de uma decisão do usuário são encaminhadas pelo Marshal.
+
+2. **Arquitetura:** avaliação das necessidades técnicas da funcionalidade, registro das decisões relevantes em ADRs e verificação das premissas relacionadas a versões e compatibilidade. Havendo front-end, o design system (`tokens`) e as especificações de tela (`screen`) são definidos antes da implementação das interfaces.
+
+3. **Planejamento:** elaboração do plano de execução, considerando dependências, riscos e agentes envolvidos. Nenhuma alteração deve ser iniciada antes da aprovação do plano pelo usuário.
+
+4. **TDD — RED:** criação dos testes unitários, de API e de interface. Os testes devem falhar pelo motivo esperado, demonstrando que o comportamento solicitado ainda não foi implementado.
+
+5. **TDD — GREEN e refatoração:** os especialistas de banco de dados, back-end e front-end implementam o código necessário para que os testes sejam aprovados. Em seguida, o código é refatorado sem alterar o comportamento validado.
+
+6. **Validação:** execução dos gates de arquitetura, segurança e build, com registro das evidências que sustentam cada resultado.
+
+7. **Auditoria e encerramento:** o Audit realiza uma revisão independente do trabalho. A documentação registra apenas o que foi efetivamente comprovado, e o encerramento é submetido à aprovação do usuário.
+
+A participação dos agentes e a condução de cada etapa dependem do escopo, da complexidade e dos riscos envolvidos na missão.
+
+## Quando a aprovação do usuário é necessária
+
+O usuário mantém o controle sobre as decisões que podem afetar o projeto. Os agentes devem interromper o fluxo e solicitar aprovação nas seguintes situações:
+
+- Aprovação do plano inicial de execução.
+- Alterações relevantes no escopo.
+- Operações críticas, sensíveis, destrutivas ou irreversíveis.
+- Decisões arquiteturais relevantes.
+- Alterações de permissões.
+- Encerramento da funcionalidade.
+
+## Stack de referência
+
+Os perfis dos especialistas foram configurados para trabalhar com uma stack baseada em TypeScript:
+
+| Camada | Tecnologia |
+|---|---|
+| Banco de dados | PostgreSQL |
+| ORM | Drizzle ORM |
+| Back-end | NestJS com Fastify |
+| Front-end público | Next.js |
+| Painel de administração | Vite + React |
+| Portal do contratante | Vite + React |
+| Monorepo | pnpm |
+| Contratos de API | OpenAPI |
+
+As versões de referência estão declaradas nos perfis disponíveis em `.codex/agents/`. Antes de utilizar uma versão, os agentes devem verificar sua publicação e compatibilidade com o projeto.
+
+O uso dessa stack não é obrigatório. Para trabalhar com outras tecnologias, ajuste as seções correspondentes nos perfis dos especialistas, como `schema`, `orm`, `pulse`, `landing`, `admin`, `portal` e `forge`.
+
+Os agentes devem utilizar apenas as tecnologias adotadas pelo projeto em que estão trabalhando.
+
+## Os agentes
+
+A estrutura é composta por 44 agentes, organizados hierarquicamente de acordo com suas responsabilidades.
+
+<details>
+<summary>Hierarquia dos 44 agentes</summary>
+
+O Marshal é o ponto de entrada das demandas e coordena diretamente quatro agentes: Intel, Scout, Hive e Audit.
+
+Cada especialista possui um único superior, responsável pela coordenação e delegação das atividades dentro da sua área de atuação.
+
+| Comandante | Especialistas |
+|---|---|
+| Marshal | intel, scout, hive, audit |
+| Intel — Planejamento e TDD RED | Produto: scope, criteria, discovery. ADRs: blueprint, bounded, threat. Testes RED: unit, probe, lens. Fronteiras arquiteturais e domínio: onion, slice, domain, repo. |
+| Scout — Validação antecipada | Dados: schema, bridge, orm, dataarch. Interfaces: landing, admin, portal. Design de front-end: tokens, screen. Plataforma: forge, scale. |
+| Hive — Execução paralela | Back-end: core, pulse, contract, mapper, adapter. Refatoração: style, clean, solid. Segurança: shield, sentry, guard, breach. Documentação: scribe, manual, guide. |
+
+Nove agentes participam obrigatoriamente de todas as missões: Marshal, Intel, Scout, Hive, Scope, Criteria, Discovery, Audit e Shield.
+
+Os outros 35 são acionados conforme o escopo, os riscos e as dependências identificadas durante o planejamento.
+
+Alguns vínculos hierárquicos relacionados aos agentes `onion`, `domain`, `slice`, `repo`, `scope`, `criteria`, `discovery` e `forge` ainda estão sujeitos à confirmação do usuário antes das delegações correspondentes, conforme indicado nos respectivos perfis.
+
+</details>
+
+<details>
+<summary>Skills disponíveis</summary>
+
+O projeto possui 18 skills que definem procedimentos de trabalho utilizados pelos agentes. Elas são carregadas sob demanda, conforme a atividade executada.
+
+- `comando-e-delegacao`
+- `contexto-missao`
+- `gates-e-evidencias`
+- `debate-e-escalonamento`
+- `retomada-e-concorrencia`
+- `produto-bdd`
+- `arquitetura-adr`
+- `tdd-red-green`
+- `contratos-implementacao`
+- `refatoracao`
+- `fronteiras-arquiteturais`
+- `validacao-stack`
+- `seguranca-design`
+- `seguranca-estatica`
+- `seguranca-iam`
+- `seguranca-dinamica`
+- `auditoria-independente`
+- `documentacao-tecnica`
+
+As skills estão disponíveis em `.agents/skills/` para o Codex e em `.claude/skills/` para o Claude Code.
+
+</details>
+
+## Personalização e manutenção
+
+### Arquivos de referência
+
+Os arquivos do Codex são mantidos como fonte única de configuração do projeto:
+
+- `AGENTS.md`
+- `.codex/agents/*.toml`
+- `.agents/skills/`
+
+A configuração do Claude Code é gerada a partir desses arquivos. Para manter as duas plataformas sincronizadas, as alterações devem ser realizadas na configuração de origem.
+
+Para gerar os arquivos do Claude Code:
+
+```bash
+python3 tools/gerar-claude.py
+```
+
+O comando gera o `CLAUDE.md` e o conteúdo dos diretórios `.claude/agents/` e `.claude/skills/`.
+
+Para verificar se a configuração gerada está atualizada:
+
+```bash
+python3 tools/gerar-claude.py --check
+```
+
+### Modelos utilizados no Claude Code
+
+A distribuição dos modelos está configurada da seguinte forma:
+
+| Agentes | Modelo | Nível de esforço |
+|---|---|---|
+| Marshal e Audit | Opus | Médio |
+| Intel, Scout e Hive (comandantes) | Sonnet | Médio |
+| Os 39 agentes restantes (especialistas subordinados) | Haiku | — |
+
+Essa configuração pode ser alterada no arquivo `tools/cabecalho-claude.json`.
+
+Os detalhes sobre a adaptação entre o Codex e o Claude Code estão documentados em [HIBRIDO.md](HIBRIDO.md).
+
+## Limitações e considerações de segurança
+
+O RickAutoJS organiza o trabalho dos agentes por meio de instruções, procedimentos, logs e hooks. Essa estrutura não deve ser confundida com um mecanismo de isolamento ou de controle de segurança do ambiente de execução.
+
+- O RickAutoJS não é um sandbox. As instruções, os logs e os hooks não substituem mecanismos de isolamento nem de autenticação das aprovações.
+- Os hooks registram apenas metadados dos eventos no diretório `hook-events/`, que é ignorado pelo Git.
+- Credenciais, tokens e outros segredos não devem ser armazenados nos perfis dos agentes, nas skills ou nos registros.
+- O projeto foi desenvolvido originalmente para o Codex e posteriormente adaptado para o Claude Code, seguindo a documentação oficial da plataforma.
+- A hierarquia entre os agentes comandantes é estabelecida por instruções. O bloqueio técnico de delegação está disponível apenas para os agentes que não possuem subordinados.
+
+## Agentes e subordinação
+
+| Nº | Agente | Responsabilidade | Responde a | Participação |
+|---|---|---|---|---|
+| 01 | schema | Modelar DDL e migrações SQL | Scout | Condicional |
+| 02 | bridge | Gerenciar conexão e pool do banco | Scout | Condicional |
+| 03 | orm | Mapear schemas e consultas no ORM | Scout | Condicional |
+| 04 | core | Implementar casos de uso da camada Application | Hive | Condicional |
+| 05 | pulse | Conectar rotas HTTP à aplicação | Hive | Condicional |
+| 06 | contract | Gerar e manter schemas OpenAPI/Swagger | Hive | Condicional |
+| 07 | landing | Construir a interface pública (Landing) | Scout | Condicional |
+| 08 | admin | Construir a interface de administração do SaaS | Scout | Condicional |
+| 09 | portal | Construir a interface do contratante (Portal) | Scout | Condicional |
+| 10 | style | Aplicar a estilização das interfaces | Hive | Condicional |
+| 11 | forge | Gerenciar workspaces, build e tipagem da CLI | Scout (vínculo a confirmar) | Condicional |
+| 12 | unit | Criar testes unitários RED | Intel | Condicional |
+| 13 | probe | Criar testes de API HTTP RED | Intel | Condicional |
+| 14 | lens | Criar testes E2E e visuais RED | Intel | Condicional |
+| 15 | clean | Aplicar Clean Code | Hive | Condicional |
+| 16 | solid | Aplicar os princípios SOLID | Hive | Condicional |
+| 17 | onion | Governar as fronteiras da Clean Architecture (gate de back-end) | Intel (vínculo a confirmar) | Condicional |
+| 18 | domain | Implementar o núcleo de domínio (DDD) | Intel (vínculo a confirmar) | Condicional |
+| 19 | slice | Estruturar e fiscalizar o Feature-Sliced Design (gate de front-end) | Intel (vínculo a confirmar) | Condicional |
+| 20 | repo | Implementar contratos do Repository Pattern | Intel (vínculo a confirmar) | Condicional |
+| 21 | mapper | Implementar DTOs e mappers de API | Hive | Condicional |
+| 22 | adapter | Implementar o adaptador de API no front-end | Hive | Condicional |
+| 23 | audit | Auditar de forma independente a conformidade final | Marshal | **Obrigatório** |
+| 24 | shield | Revisar segurança de design, segredos e dependências | Hive | **Obrigatório** |
+| 25 | sentry | Realizar análise estática de segurança (AppSec) | Hive | Condicional |
+| 26 | guard | Auditar autenticação, autorização e controle de acesso | Hive | Condicional |
+| 27 | breach | Executar testes dinâmicos de segurança controlados | Hive | Condicional |
+| 28 | scribe | Manter READMEs, changelog e a visão geral e técnica do sistema | Hive | Condicional |
+| 29 | manual | Escrever guias de integração e referência de API | Hive | Condicional |
+| 30 | guide | Escrever instalação e onboarding de desenvolvedores | Hive | Condicional |
+| 31 | marshal | Orquestrar o ciclo ponta a ponta e o gate humano | Usuário | **Obrigatório** |
+| 32 | intel | Coordenar planejamento, riscos técnicos e TDD RED | Marshal | **Obrigatório** |
+| 33 | scout | Coordenar a validação antecipada de premissas técnicas | Marshal | **Obrigatório** |
+| 34 | hive | Coordenar a execução paralela segura e a sincronização | Marshal | **Obrigatório** |
+| 35 | blueprint | Definir fronteiras sistêmicas e contratos em ADR | Intel | Condicional |
+| 36 | dataarch | Definir a arquitetura de dados em ADR | Scout | Condicional |
+| 37 | bounded | Definir contextos delimitados e linguagem DDD em ADR | Intel | Condicional |
+| 38 | scale | Definir metas não funcionais e trade-offs de plataforma em ADR | Scout | Condicional |
+| 39 | threat | Modelar ameaças (STRIDE) e controles por padrão em ADR | Intel | Condicional |
+| 40 | scope | Decompor o briefing e manter o registro de escopo | Intel (vínculo a confirmar) | **Obrigatório** |
+| 41 | criteria | Definir critérios de aceitação verificáveis | Intel (vínculo a confirmar) | **Obrigatório** |
+| 42 | discovery | Identificar premissas, riscos de negócio e dúvidas | Intel (vínculo a confirmar) | **Obrigatório** |
+| 43 | tokens | Definir tokens de design e componentes compartilhados do design system | Scout | Condicional |
+| 44 | screen | Especificar as telas das interfaces a partir das histórias aprovadas e do design system | Scout | Condicional |
+
+## Fluxograma da hierarquia
+
+Os nove agentes obrigatórios aparecem em amarelo.
+
+```mermaid
+flowchart TD
+    U(["Usuário<br/>autoridade final"]) --> M["Marshal<br/>orquestração e gate humano"]
+    M --> I["Intel<br/>planejamento e TDD RED"]
+    M --> S["Scout<br/>validação de premissas"]
+    M --> H["Hive<br/>execução paralela"]
+    M --> A["Audit<br/>auditoria independente"]
+
+    I --> GI
+    S --> GS
+    H --> GH
+
+    subgraph GI["Especialistas do Intel"]
+        x_scope["scope: escopo"]
+        x_criteria["criteria: critérios"]
+        x_discovery["discovery: premissas e riscos"]
+        x_blueprint["blueprint: ADR sistêmico"]
+        x_bounded["bounded: ADR DDD"]
+        x_threat["threat: ADR ameaças"]
+        x_unit["unit: testes unitários RED"]
+        x_probe["probe: testes de API RED"]
+        x_lens["lens: testes E2E RED"]
+        x_onion["onion: Clean Architecture"]
+        x_domain["domain: núcleo de domínio"]
+        x_slice["slice: Feature-Sliced Design"]
+        x_repo["repo: Repository Pattern"]
+    end
+
+    subgraph GS["Especialistas do Scout"]
+        x_dataarch["dataarch: ADR de dados"]
+        x_scale["scale: ADR de plataforma"]
+        x_forge["forge: workspaces e build"]
+        x_schema["schema: DDL e migrações"]
+        x_bridge["bridge: conexão e pool"]
+        x_orm["orm: ORM"]
+        x_landing["landing: interface pública"]
+        x_admin["admin: administração"]
+        x_portal["portal: contratante"]
+        x_tokens["tokens: design system"]
+        x_screen["screen: especificação de telas"]
+    end
+
+    subgraph GH["Especialistas do Hive"]
+        x_core["core: casos de uso"]
+        x_pulse["pulse: rotas HTTP"]
+        x_contract["contract: OpenAPI"]
+        x_mapper["mapper: DTOs"]
+        x_adapter["adapter: adaptador de front-end"]
+        x_style["style: estilização"]
+        x_clean["clean: Clean Code"]
+        x_solid["solid: SOLID"]
+        x_shield["shield: segurança de design"]
+        x_sentry["sentry: análise estática"]
+        x_guard["guard: IAM e acesso"]
+        x_breach["breach: testes dinâmicos"]
+        x_scribe["scribe: README, changelog e visão do sistema"]
+        x_manual["manual: referência de API"]
+        x_guide["guide: onboarding"]
+    end
+
+    classDef obrig fill:#fde68a,stroke:#b45309,color:#000
+    class M,I,S,H,A,x_scope,x_criteria,x_discovery,x_shield obrig
+```
+
+## Fluxograma da missão
+
+As etapas em amarelo exigem aprovação humana.
+
+```mermaid
+flowchart LR
+    P1["1. Produto<br/>escopo, critérios e dúvidas"] --> P2["2. Arquitetura e design<br/>ADRs, premissas e, no front-end, design system e telas"]
+    P2 --> P3{{"3. Plano<br/>aprovação humana"}}
+    P3 --> P4["4. RED<br/>testes falhando pelo motivo certo"]
+    P4 --> P5["5. GREEN<br/>implementação mínima"]
+    P5 --> P6["6. REFACTOR<br/>sem mudar o comportamento"]
+    P6 --> P7["7. Gates<br/>fronteiras, segurança e build"]
+    P7 --> P8["8. Auditoria e documentação"]
+    P8 --> P9{{"9. Fechamento<br/>aprovação humana"}}
+
+    classDef humano fill:#fde68a,stroke:#b45309,color:#000
+    class P3,P9 humano
+```
+
+## Contribuindo
+
+Contribuições por meio de issues e pull requests são bem-vindas.
+
+Ao modificar perfis de agentes ou skills, realize as alterações nos arquivos de origem do Codex e execute o gerador da configuração do Claude Code antes de enviar o pull request.
+
+## Licença
+
+Este projeto é distribuído sob a [Apache License 2.0](LICENSE).
