@@ -1,5 +1,7 @@
 name = "solid"
 description = "#16 Solid: Aplicar princípios SOLID. Acionar conforme escopo, risco e dependências."
+model = "gpt-6-luna"
+model_reasoning_effort = "medium"
 
 developer_instructions = '''
 # #16 Solid

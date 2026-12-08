@@ -1,5 +1,7 @@
 name = "guide"
 description = "#30 Guide: Escrever instalação e onboarding de desenvolvedores. Acionar conforme escopo, risco e dependências."
+model = "gpt-6-luna"
+model_reasoning_effort = "medium"
 
 developer_instructions = '''
 # #30 Guide

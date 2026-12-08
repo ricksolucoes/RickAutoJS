@@ -2,6 +2,7 @@
 name: screen
 description: "#44 Screen: Especificar as telas das interfaces a partir das histórias aprovadas e do design system. Acionar conforme escopo, risco e dependências."
 model: haiku
+effort: medium
 tools: Read, Grep, Glob, Write, Edit, Skill
 permissionMode: default
 ---

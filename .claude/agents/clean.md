@@ -2,6 +2,7 @@
 name: clean
 description: "#15 Clean: Aplicar Clean Code. Acionar conforme escopo, risco e dependências."
 model: haiku
+effort: medium
 tools: Read, Grep, Glob, Write, Edit, Bash, Skill
 permissionMode: default
 ---

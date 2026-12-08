@@ -2,6 +2,7 @@
 name: style
 description: "#10 Style: Aplicar estilização das interfaces. Acionar conforme escopo, risco e dependências."
 model: haiku
+effort: medium
 tools: Read, Grep, Glob, Write, Edit, Bash, Skill
 permissionMode: default
 ---

@@ -2,6 +2,7 @@
 name: orm
 description: "#03 Orm: Mapear schemas e consultas no ORM. Acionar conforme escopo, risco e dependências."
 model: haiku
+effort: medium
 tools: Read, Grep, Glob, Write, Edit, Bash, Skill
 permissionMode: default
 ---

@@ -1,5 +1,7 @@
 name = "manual"
 description = "#29 Manual: Escrever guias de integração e referência de API. Acionar conforme escopo, risco e dependências."
+model = "gpt-6-luna"
+model_reasoning_effort = "medium"
 
 developer_instructions = '''
 # #29 Manual

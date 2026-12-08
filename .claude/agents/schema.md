@@ -2,6 +2,7 @@
 name: schema
 description: "#01 Schema: Modelar DDL e migrações SQL. Acionar conforme escopo, risco e dependências."
 model: haiku
+effort: medium
 tools: Read, Grep, Glob, Write, Edit, Bash, Skill
 permissionMode: default
 ---

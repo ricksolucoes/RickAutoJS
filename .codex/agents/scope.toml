@@ -1,5 +1,7 @@
 name = "scope"
 description = "#40 Scope: Decompor briefing e manter registro de escopo. Participação obrigatória."
+model = "gpt-6-luna"
+model_reasoning_effort = "medium"
 
 developer_instructions = '''
 # #40 Scope

@@ -1,5 +1,7 @@
 name = "unit"
 description = "#12 Unit: Criar testes unitários RED. Acionar conforme escopo, risco e dependências."
+model = "gpt-6-luna"
+model_reasoning_effort = "medium"
 
 developer_instructions = '''
 # #12 Unit

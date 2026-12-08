@@ -1,7 +1,8 @@
 ---
 name: core
 description: "#04 Core: Implementar casos de uso da camada Application. Acionar conforme escopo, risco e dependências."
-model: haiku
+model: sonnet
+effort: medium
 tools: Read, Grep, Glob, Write, Edit, Bash, Skill
 permissionMode: default
 ---

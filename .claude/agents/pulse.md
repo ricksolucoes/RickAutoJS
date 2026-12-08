@@ -1,7 +1,8 @@
 ---
 name: pulse
 description: "#05 Pulse: Conectar rotas HTTP à aplicação. Acionar conforme escopo, risco e dependências."
-model: haiku
+model: sonnet
+effort: medium
 tools: Read, Grep, Glob, Write, Edit, Bash, Skill
 permissionMode: default
 ---

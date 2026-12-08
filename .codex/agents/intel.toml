@@ -1,5 +1,7 @@
 name = "intel"
 description = "#32 Intel: Coordenar planejamento, riscos técnicos e TDD RED. Participação obrigatória."
+model = "gpt-6.1-terra"
+model_reasoning_effort = "medium"
 
 developer_instructions = '''
 # #32 Intel

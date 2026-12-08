@@ -1,5 +1,7 @@
 name = "schema"
 description = "#01 Schema: Modelar DDL e migrações SQL. Acionar conforme escopo, risco e dependências."
+model = "gpt-6-luna"
+model_reasoning_effort = "medium"
 
 developer_instructions = '''
 # #01 Schema

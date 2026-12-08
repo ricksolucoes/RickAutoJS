@@ -1,5 +1,7 @@
 name = "orm"
 description = "#03 Orm: Mapear schemas e consultas no ORM. Acionar conforme escopo, risco e dependências."
+model = "gpt-6-luna"
+model_reasoning_effort = "medium"
 
 developer_instructions = '''
 # #03 Orm

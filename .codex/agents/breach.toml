@@ -1,5 +1,7 @@
 name = "breach"
 description = "#27 Breach: Executar testes dinâmicos de segurança controlados. Acionar conforme escopo, risco e dependências."
+model = "gpt-6-luna"
+model_reasoning_effort = "low"
 
 developer_instructions = '''
 # #27 Breach

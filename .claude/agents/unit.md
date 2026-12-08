@@ -2,6 +2,7 @@
 name: unit
 description: "#12 Unit: Criar testes unitários RED. Acionar conforme escopo, risco e dependências."
 model: haiku
+effort: medium
 tools: Read, Grep, Glob, Write, Edit, Bash, Skill
 permissionMode: default
 ---

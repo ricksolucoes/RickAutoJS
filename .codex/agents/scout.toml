@@ -1,5 +1,7 @@
 name = "scout"
 description = "#33 Scout: Coordenar validação antecipada de premissas técnicas. Participação obrigatória."
+model = "gpt-6.1-terra"
+model_reasoning_effort = "medium"
 
 developer_instructions = '''
 # #33 Scout

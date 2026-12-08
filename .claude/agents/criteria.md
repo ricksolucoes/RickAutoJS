@@ -2,6 +2,7 @@
 name: criteria
 description: "#41 Criteria: Definir critérios de aceitação verificáveis. Participação obrigatória."
 model: haiku
+effort: medium
 tools: Read, Grep, Glob, Write, Edit, Skill
 permissionMode: default
 ---

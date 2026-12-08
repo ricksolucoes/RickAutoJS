@@ -2,6 +2,7 @@
 name: guide
 description: "#30 Guide: Escrever instalação e onboarding de desenvolvedores. Acionar conforme escopo, risco e dependências."
 model: haiku
+effort: medium
 tools: Read, Grep, Glob, Write, Edit, Skill
 permissionMode: default
 ---

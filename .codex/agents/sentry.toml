@@ -1,5 +1,7 @@
 name = "sentry"
 description = "#25 Sentry: Realizar análise estática AppSec. Acionar conforme escopo, risco e dependências."
+model = "gpt-6-luna"
+model_reasoning_effort = "low"
 
 developer_instructions = '''
 # #25 Sentry

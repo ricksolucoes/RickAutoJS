@@ -1,5 +1,7 @@
 name = "scribe"
 description = "#28 Scribe: Manter READMEs, changelog e a visão geral e técnica do sistema. Acionar conforme escopo, risco e dependências."
+model = "gpt-6-luna"
+model_reasoning_effort = "medium"
 
 developer_instructions = '''
 # #28 Scribe

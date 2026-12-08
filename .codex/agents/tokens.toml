@@ -1,5 +1,7 @@
 name = "tokens"
 description = "#43 Tokens: Definir tokens de design e componentes compartilhados do design system. Acionar conforme escopo, risco e dependências."
+model = "gpt-6-luna"
+model_reasoning_effort = "low"
 
 developer_instructions = '''
 # #43 Tokens

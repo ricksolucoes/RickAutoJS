@@ -2,6 +2,7 @@
 name: lens
 description: "#14 Lens: Criar testes E2E e visuais RED. Acionar conforme escopo, risco e dependências."
 model: haiku
+effort: medium
 tools: Read, Grep, Glob, Write, Edit, Bash, Skill
 permissionMode: default
 ---

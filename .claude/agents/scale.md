@@ -1,7 +1,8 @@
 ---
 name: scale
 description: "#38 Scale: Definir metas não funcionais e trade-offs de plataforma em ADR. Acionar conforme escopo, risco e dependências."
-model: haiku
+model: sonnet
+effort: medium
 tools: Read, Grep, Glob, Write, Edit, Skill, WebFetch, WebSearch
 permissionMode: default
 ---

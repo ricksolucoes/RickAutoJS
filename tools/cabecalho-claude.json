@@ -1,5 +1,5 @@
 {
-  "_aviso": "Define o cabeçalho (frontmatter) dos perfis do Claude Code. Regra de modelos: Marshal e Audit em Opus/medium; comandantes (Intel, Scout, Hive) em Sonnet/medium; especialistas subordinados em Haiku. Os arquivos do Codex não usam este arquivo.",
+  "_aviso": "Define o cabeçalho (frontmatter) dos perfis do Claude Code. Regra de modelos: Marshal e Audit em Opus/medium; comandantes (Intel, Scout, Hive), ADRs e executores do núcleo (core, domain, contract, pulse) em Sonnet/medium; gates e design system em Haiku/low; demais especialistas em Haiku/medium. Os arquivos do Codex não usam este arquivo: modelo e esforço do Codex ficam no TOML de cada perfil.",
   "padrao": {
     "permissionMode": "default"
   },
@@ -49,6 +49,7 @@
     },
     "gate": {
       "model": "haiku",
+      "effort": "low",
       "tools": [
         "Read",
         "Grep",
@@ -60,6 +61,7 @@
     },
     "especificacao": {
       "model": "haiku",
+      "effort": "medium",
       "tools": [
         "Read",
         "Grep",
@@ -70,7 +72,8 @@
       ]
     },
     "adr": {
-      "model": "haiku",
+      "model": "sonnet",
+      "effort": "medium",
       "tools": [
         "Read",
         "Grep",
@@ -84,6 +87,7 @@
     },
     "teste_red": {
       "model": "haiku",
+      "effort": "medium",
       "tools": [
         "Read",
         "Grep",
@@ -96,6 +100,20 @@
     },
     "executor": {
       "model": "haiku",
+      "effort": "medium",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Write",
+        "Edit",
+        "Bash",
+        "Skill"
+      ]
+    },
+    "executor_core": {
+      "model": "sonnet",
+      "effort": "medium",
       "tools": [
         "Read",
         "Grep",
@@ -108,6 +126,7 @@
     },
     "design_system": {
       "model": "haiku",
+      "effort": "low",
       "tools": [
         "Read",
         "Grep",
@@ -210,13 +229,13 @@
       "tipo": "executor"
     },
     "core": {
-      "tipo": "executor"
+      "tipo": "executor_core"
     },
     "pulse": {
-      "tipo": "executor"
+      "tipo": "executor_core"
     },
     "contract": {
-      "tipo": "executor"
+      "tipo": "executor_core"
     },
     "landing": {
       "tipo": "executor"
@@ -240,7 +259,7 @@
       "tipo": "executor"
     },
     "domain": {
-      "tipo": "executor"
+      "tipo": "executor_core"
     },
     "repo": {
       "tipo": "executor"

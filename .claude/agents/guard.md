@@ -2,6 +2,7 @@
 name: guard
 description: "#26 Guard: Auditar autenticação, autorização e controle de acesso. Acionar conforme escopo, risco e dependências."
 model: haiku
+effort: low
 tools: Read, Grep, Glob, Bash, Write, Skill
 permissionMode: default
 ---

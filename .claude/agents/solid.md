@@ -2,6 +2,7 @@
 name: solid
 description: "#16 Solid: Aplicar princípios SOLID. Acionar conforme escopo, risco e dependências."
 model: haiku
+effort: medium
 tools: Read, Grep, Glob, Write, Edit, Bash, Skill
 permissionMode: default
 ---

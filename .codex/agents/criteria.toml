@@ -1,5 +1,7 @@
 name = "criteria"
 description = "#41 Criteria: Definir critérios de aceitação verificáveis. Participação obrigatória."
+model = "gpt-6-luna"
+model_reasoning_effort = "medium"
 
 developer_instructions = '''
 # #41 Criteria

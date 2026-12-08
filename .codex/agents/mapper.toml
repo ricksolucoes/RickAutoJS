@@ -1,5 +1,7 @@
 name = "mapper"
 description = "#21 Mapper: Implementar DTOs e mappers de API. Acionar conforme escopo, risco e dependências."
+model = "gpt-6-luna"
+model_reasoning_effort = "medium"
 
 developer_instructions = '''
 # #21 Mapper

@@ -2,6 +2,7 @@
 name: mapper
 description: "#21 Mapper: Implementar DTOs e mappers de API. Acionar conforme escopo, risco e dependências."
 model: haiku
+effort: medium
 tools: Read, Grep, Glob, Write, Edit, Bash, Skill
 permissionMode: default
 ---

@@ -2,6 +2,7 @@
 name: scribe
 description: "#28 Scribe: Manter READMEs, changelog e a visão geral e técnica do sistema. Acionar conforme escopo, risco e dependências."
 model: haiku
+effort: medium
 tools: Read, Grep, Glob, Write, Edit, Skill
 permissionMode: default
 ---

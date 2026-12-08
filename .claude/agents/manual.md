@@ -2,6 +2,7 @@
 name: manual
 description: "#29 Manual: Escrever guias de integração e referência de API. Acionar conforme escopo, risco e dependências."
 model: haiku
+effort: medium
 tools: Read, Grep, Glob, Write, Edit, Skill
 permissionMode: default
 ---

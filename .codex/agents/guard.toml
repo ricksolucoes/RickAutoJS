@@ -1,5 +1,7 @@
 name = "guard"
 description = "#26 Guard: Auditar autenticação, autorização e controle de acesso. Acionar conforme escopo, risco e dependências."
+model = "gpt-6-luna"
+model_reasoning_effort = "low"
 
 developer_instructions = '''
 # #26 Guard

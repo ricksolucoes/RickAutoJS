@@ -1,5 +1,7 @@
 name = "adapter"
 description = "#22 Adapter: Implementar adaptador de API no front-end. Acionar conforme escopo, risco e dependências."
+model = "gpt-6-luna"
+model_reasoning_effort = "medium"
 
 developer_instructions = '''
 # #22 Adapter

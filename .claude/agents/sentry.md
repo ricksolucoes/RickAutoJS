@@ -2,6 +2,7 @@
 name: sentry
 description: "#25 Sentry: Realizar análise estática AppSec. Acionar conforme escopo, risco e dependências."
 model: haiku
+effort: low
 tools: Read, Grep, Glob, Bash, Write, Skill
 permissionMode: default
 ---

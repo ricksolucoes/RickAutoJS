@@ -180,17 +180,36 @@ Para verificar se a configuração gerada está atualizada:
 python3 tools/gerar-claude.py --check
 ```
 
-### Modelos utilizados no Claude Code
+### Modelos e níveis de esforço
 
-A distribuição dos modelos está configurada da seguinte forma:
+Cada um dos 44 agentes tem modelo e nível de esforço nas duas plataformas:
 
-| Agentes | Modelo | Nível de esforço |
-|---|---|---|
-| Marshal e Audit | Opus | Médio |
-| Intel, Scout e Hive (comandantes) | Sonnet | Médio |
-| Os 39 agentes restantes (especialistas subordinados) | Haiku | — |
+| Grupo | Agentes | Claude Code | Codex CLI |
+|---|---|---|---|
+| Orquestração | marshal | Opus · medium | gpt-6.2-sol · medium |
+| Auditoria | audit | Opus · medium | gpt-6.2-sol · medium |
+| Coordenadores | intel, scout, hive | Sonnet · medium | gpt-6.1-terra · medium |
+| Gates (6) | shield, sentry, guard, breach, onion, slice | Haiku · low | gpt-6-luna · low |
+| Especificação (7) | scope, criteria, discovery, scribe, manual, guide, screen | Haiku · medium | gpt-6-luna · medium |
+| ADRs (5) | blueprint, dataarch, bounded, scale, threat | Sonnet · medium | gpt-6.1-terra · medium |
+| Testes RED (3) | unit, probe, lens | Haiku · medium | gpt-6-luna · medium |
+| Design system | tokens | Haiku · low | gpt-6-luna · low |
+| Executores do núcleo (4) | core, domain, contract, pulse | Sonnet · medium | gpt-6.1-terra · medium |
+| Executores de base (13) | schema, bridge, orm, landing, admin, portal, style, forge, clean, solid, repo, mapper, adapter | Haiku · medium | gpt-6-luna · medium |
 
-Essa configuração pode ser alterada no arquivo `tools/cabecalho-claude.json`.
+No total: o Claude Code usa 2 agentes em Opus, 12 em Sonnet e 30 em Haiku; o Codex usa 2 em Sol, 12 em Terra e 30 em Luna.
+
+Onde alterar:
+
+- **Claude Code:** `tools/cabecalho-claude.json`, depois execute `python3 tools/gerar-claude.py`.
+- **Codex:** os campos `model` e `model_reasoning_effort` de cada `.codex/agents/*.toml`. O gerador exige os dois campos em todos os perfis e valida o nível de esforço.
+
+Observações:
+
+- Os nomes dos modelos são os listados na documentação atual do Codex; confirme a disponibilidade no seu plano com `/model`.
+- No Codex, subagentes que omitem esses campos herdam o modelo da sessão pai. Relatos da comunidade indicam que a herança pode ocorrer mesmo com os campos definidos, e isso não foi verificado aqui. Inicie a CLI com `codex -m gpt-6.2-sol` para que o comportamento de reserva coincida com a orquestração.
+- No Claude Code, `haiku` resolve para o Haiku 5.5 apenas na API da Anthropic; em outros provedores resolve para o Haiku 4.5, que não suporta níveis de esforço.
+- Usar `low` ou `medium` em gates e auditoria é uma decisão de consumo de cota; a documentação do Codex recomenda `high` para agentes de revisão e segurança.
 
 Os detalhes sobre a adaptação entre o Codex e o Claude Code estão documentados em [HIBRIDO.md](HIBRIDO.md).
 

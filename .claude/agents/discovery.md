@@ -2,6 +2,7 @@
 name: discovery
 description: "#42 Discovery: Identificar premissas, riscos de negócio e dúvidas. Participação obrigatória."
 model: haiku
+effort: medium
 tools: Read, Grep, Glob, Write, Edit, Skill
 permissionMode: default
 ---

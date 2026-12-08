@@ -2,6 +2,7 @@
 name: shield
 description: "#24 Shield: Revisar segurança de design, segredos e dependências. Participação obrigatória."
 model: haiku
+effort: low
 tools: Read, Grep, Glob, Bash, Write, Skill
 permissionMode: default
 ---

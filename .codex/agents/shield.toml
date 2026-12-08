@@ -1,5 +1,7 @@
 name = "shield"
 description = "#24 Shield: Revisar segurança de design, segredos e dependências. Participação obrigatória."
+model = "gpt-6-luna"
+model_reasoning_effort = "low"
 
 developer_instructions = '''
 # #24 Shield

@@ -1,5 +1,7 @@
 name = "domain"
 description = "#18 Domain: Implementar núcleo de domínio DDD. Acionar conforme escopo, risco e dependências."
+model = "gpt-6.1-terra"
+model_reasoning_effort = "medium"
 
 developer_instructions = '''
 # #18 Domain

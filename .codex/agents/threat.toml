@@ -1,5 +1,7 @@
 name = "threat"
 description = "#39 Threat: Modelar ameaças STRIDE e controles por padrão em ADR. Acionar conforme escopo, risco e dependências."
+model = "gpt-6.1-terra"
+model_reasoning_effort = "medium"
 
 developer_instructions = '''
 # #39 Threat

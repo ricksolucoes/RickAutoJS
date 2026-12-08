@@ -2,6 +2,7 @@
 name: admin
 description: "#08 Admin: Construir interface de administração SaaS. Acionar conforme escopo, risco e dependências."
 model: haiku
+effort: medium
 tools: Read, Grep, Glob, Write, Edit, Bash, Skill
 permissionMode: default
 ---

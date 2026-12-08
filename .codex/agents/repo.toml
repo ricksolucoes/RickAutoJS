@@ -1,5 +1,7 @@
 name = "repo"
 description = "#20 Repo: Implementar contratos Repository Pattern. Acionar conforme escopo, risco e dependências."
+model = "gpt-6-luna"
+model_reasoning_effort = "medium"
 
 developer_instructions = '''
 # #20 Repo

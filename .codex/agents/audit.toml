@@ -1,5 +1,7 @@
 name = "audit"
 description = "#23 Audit: Auditar independentemente a conformidade final. Participação obrigatória."
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
 
 developer_instructions = '''
 # #23 Audit

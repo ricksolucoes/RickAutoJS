@@ -1,5 +1,7 @@
 name = "scale"
 description = "#38 Scale: Definir metas não funcionais e trade-offs de plataforma em ADR. Acionar conforme escopo, risco e dependências."
+model = "gpt-6.1-terra"
+model_reasoning_effort = "medium"
 
 developer_instructions = '''
 # #38 Scale

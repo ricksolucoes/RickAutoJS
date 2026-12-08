@@ -2,6 +2,7 @@
 name: repo
 description: "#20 Repo: Implementar contratos Repository Pattern. Acionar conforme escopo, risco e dependências."
 model: haiku
+effort: medium
 tools: Read, Grep, Glob, Write, Edit, Bash, Skill
 permissionMode: default
 ---

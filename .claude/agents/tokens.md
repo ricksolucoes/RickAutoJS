@@ -2,6 +2,7 @@
 name: tokens
 description: "#43 Tokens: Definir tokens de design e componentes compartilhados do design system. Acionar conforme escopo, risco e dependências."
 model: haiku
+effort: low
 tools: Read, Grep, Glob, Write, Edit, Bash, Skill
 permissionMode: default
 ---

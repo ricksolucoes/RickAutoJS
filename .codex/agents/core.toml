@@ -1,5 +1,7 @@
 name = "core"
 description = "#04 Core: Implementar casos de uso da camada Application. Acionar conforme escopo, risco e dependências."
+model = "gpt-6.1-terra"
+model_reasoning_effort = "medium"
 
 developer_instructions = '''
 # #04 Core

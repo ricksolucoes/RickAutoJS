@@ -1,7 +1,8 @@
 ---
 name: blueprint
 description: "#35 Blueprint: Definir fronteiras sistêmicas e contratos em ADR. Acionar conforme escopo, risco e dependências."
-model: haiku
+model: sonnet
+effort: medium
 tools: Read, Grep, Glob, Write, Edit, Skill, WebFetch, WebSearch
 permissionMode: default
 ---

@@ -1,5 +1,7 @@
 name = "discovery"
 description = "#42 Discovery: Identificar premissas, riscos de negócio e dúvidas. Participação obrigatória."
+model = "gpt-6-luna"
+model_reasoning_effort = "medium"
 
 developer_instructions = '''
 # #42 Discovery

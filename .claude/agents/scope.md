@@ -2,6 +2,7 @@
 name: scope
 description: "#40 Scope: Decompor briefing e manter registro de escopo. Participação obrigatória."
 model: haiku
+effort: medium
 tools: Read, Grep, Glob, Write, Edit, Skill
 permissionMode: default
 ---

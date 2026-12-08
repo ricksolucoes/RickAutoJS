@@ -1,7 +1,8 @@
 ---
 name: threat
 description: "#39 Threat: Modelar ameaças STRIDE e controles por padrão em ADR. Acionar conforme escopo, risco e dependências."
-model: haiku
+model: sonnet
+effort: medium
 tools: Read, Grep, Glob, Write, Edit, Skill, WebFetch, WebSearch
 permissionMode: default
 ---

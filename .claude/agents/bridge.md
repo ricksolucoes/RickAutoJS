@@ -2,6 +2,7 @@
 name: bridge
 description: "#02 Bridge: Gerenciar conexão e pool do banco. Acionar conforme escopo, risco e dependências."
 model: haiku
+effort: medium
 tools: Read, Grep, Glob, Write, Edit, Bash, Skill
 permissionMode: default
 ---

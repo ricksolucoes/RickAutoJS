@@ -30,7 +30,12 @@ OUT_SKILLS = ROOT / ".claude" / "skills"
 OUT_CLAUDE_MD = ROOT / "CLAUDE.md"
 HEADER_CFG = ROOT / "tools" / "cabecalho-claude.json"
 
-GENERATED_NOTE = "<!-- Gerado por tools/gerar-claude.py a partir das fontes do Codex. Não edite; altere a fonte e regenere. -->"
+# Modelo e esforço do Codex ficam no TOML de cada perfil e não são copiados para o Claude Code
+# (o Claude Code lê modelo e esforço de tools/cabecalho-claude.json).
+CODEX_MODEL_FIELDS = ("model", "model_reasoning_effort")
+CODEX_EFFORTS = ("minimal", "low", "medium", "high", "xhigh")
+
+GENERATED_NOTE ="<!-- Gerado por tools/gerar-claude.py a partir das fontes do Codex. Não edite; altere a fonte e regenere. -->"
 
 # ---------------------------------------------------------------- textos Claude
 
@@ -216,7 +221,14 @@ def generate():
         for key in ("name", "description", "developer_instructions"):
             if key not in data:
                 raise SystemExit(f"ERRO: {f.name} sem o campo {key}")
-        extra = set(data) - {"name", "description", "developer_instructions"}
+        for key in CODEX_MODEL_FIELDS:
+            if key not in data:
+                raise SystemExit(f"ERRO: {f.name} sem o campo {key} (modelo e esforço do Codex são obrigatórios)")
+        if data["model_reasoning_effort"] not in CODEX_EFFORTS:
+            raise SystemExit(f"ERRO: {f.name} tem model_reasoning_effort inválido: {data['model_reasoning_effort']!r} (aceitos: {', '.join(CODEX_EFFORTS)})")
+        if not isinstance(data["model"], str) or not data["model"].strip():
+            raise SystemExit(f"ERRO: {f.name} tem model vazio ou inválido")
+        extra = set(data) - {"name", "description", "developer_instructions", *CODEX_MODEL_FIELDS}
         if extra:
             raise SystemExit(f"ERRO: {f.name} tem campos sem equivalente mapeado: {sorted(extra)}")
         name = data["name"]

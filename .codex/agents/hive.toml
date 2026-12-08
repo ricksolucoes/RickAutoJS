@@ -1,5 +1,7 @@
 name = "hive"
 description = "#34 Hive: Coordenar execução paralela segura e sincronização. Participação obrigatória."
+model = "gpt-6.1-terra"
+model_reasoning_effort = "medium"
 
 developer_instructions = '''
 # #34 Hive

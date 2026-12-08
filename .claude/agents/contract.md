@@ -1,7 +1,8 @@
 ---
 name: contract
 description: "#06 Contract: Gerar e manter schemas OpenAPI/Swagger. Acionar conforme escopo, risco e dependências."
-model: haiku
+model: sonnet
+effort: medium
 tools: Read, Grep, Glob, Write, Edit, Bash, Skill
 permissionMode: default
 ---

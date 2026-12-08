@@ -2,6 +2,7 @@
 name: breach
 description: "#27 Breach: Executar testes dinâmicos de segurança controlados. Acionar conforme escopo, risco e dependências."
 model: haiku
+effort: low
 tools: Read, Grep, Glob, Bash, Write, Skill
 permissionMode: default
 ---

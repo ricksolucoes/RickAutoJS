@@ -1,5 +1,7 @@
 name = "blueprint"
 description = "#35 Blueprint: Definir fronteiras sistêmicas e contratos em ADR. Acionar conforme escopo, risco e dependências."
+model = "gpt-6.1-terra"
+model_reasoning_effort = "medium"
 
 developer_instructions = '''
 # #35 Blueprint

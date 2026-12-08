@@ -2,6 +2,7 @@
 name: forge
 description: "#11 Forge: Gerenciar workspaces, build e tipagem CLI. Acionar conforme escopo, risco e dependências."
 model: haiku
+effort: medium
 tools: Read, Grep, Glob, Write, Edit, Bash, Skill
 permissionMode: default
 ---

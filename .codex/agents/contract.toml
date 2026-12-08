@@ -1,5 +1,7 @@
 name = "contract"
 description = "#06 Contract: Gerar e manter schemas OpenAPI/Swagger. Acionar conforme escopo, risco e dependências."
+model = "gpt-6.1-terra"
+model_reasoning_effort = "medium"
 
 developer_instructions = '''
 # #06 Contract
