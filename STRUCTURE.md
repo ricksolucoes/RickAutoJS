@@ -9,6 +9,7 @@ Define **onde os agentes gravam** planos, requisitos, ADRs, especificações, pa
 - Crie uma pasta somente quando houver um artefato real para gravar. Não crie pastas vazias, arquivos de espaço reservado nem documentos em branco.
 - Só o agente titular altera o artefato; os demais pedem a correção a ele, por meio do superior responsável.
 - Nunca grave segredos, credenciais ou dados sensíveis.
+- `.local/` (na raiz) é exclusiva de ambientes locais, execuções de teste, temporários e recursos não versionáveis. Está no `.gitignore` como `/.local/`; nada que o projeto precise manter vai para lá. O agente que a utiliza confirma, no ambiente em que atua, que a pasta está ignorada e que nada dela está rastreado (`git check-ignore -v .local/` e `git ls-files .local`) e, havendo conteúdo rastreado, informa o superior em vez de removê-lo por conta própria.
 
 ## Árvore
 
@@ -29,6 +30,7 @@ docs/
 source/                     código; fronteiras por ADR do Blueprint e workspaces do Forge
 ├── apps/                   landing, admin, portal e api
 └── packages/               db
+.local/                     ambientes locais, testes, temporários e recursos não versionáveis; ignorada pelo Git (/.local/ no .gitignore)
 ```
 
 ## Quem grava o quê
@@ -55,6 +57,7 @@ source/                     código; fronteiras por ADR do Blueprint e workspace
 | README raiz, READMEs de `source/apps/*` e `source/packages/*`, CHANGELOG | `README.md`, `source/apps/*`, `source/packages/*`, `docs/CHANGELOG.md` | Scribe |
 | Pareceres de auditoria, segurança e fronteiras | `docs/pareceres/` | Audit, Shield, Sentry, Guard, Breach, Onion, Slice |
 | Código, testes, migrações e configuração | `source/` | Agentes de implementação e de teste |
+| Ambientes locais, execuções de teste, temporários e recursos não versionáveis | `.local/` | Qualquer agente autorizado, só para esse fim |
 
 ## Nomenclatura
 

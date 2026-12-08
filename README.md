@@ -34,7 +34,7 @@ Install the agents in the project where you'll use them. Copy the files and dire
 
 If the project already has an `AGENTS.md` or `CLAUDE.md` file, merge the new instructions into the existing content instead of overwriting it.
 
-`STRUCTURE.md` defines the folders where agents write plans, requirements, ADRs, specifications, audit and review reports, and evidence, and which agent owns each artifact. If your project already follows a folder convention, edit the file to match it, so you don't have to specify locations in the prompt.
+`STRUCTURE.md` defines the folders where agents write plans, requirements, ADRs, specifications, audit and review reports, and evidence, and which agent owns each artifact. It also reserves `.local/` at the project root for throwaway local environments, test runs, and temporary files; the folder is listed in `.gitignore` and is never versioned. If your project already follows a folder convention, edit the file to match it, so you don't have to specify locations in the prompt.
 
 ### Prerequisites
 

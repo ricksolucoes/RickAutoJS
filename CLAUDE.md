@@ -33,7 +33,10 @@ docs/
 source/                     código; fronteiras por ADR do Blueprint e workspaces do Forge
 ├── apps/                   landing, admin, portal e api
 └── packages/               db
+.local/                     ambientes locais, testes, temporários e recursos não versionáveis; ignorada pelo Git (/.local/ no .gitignore)
 ```
+
+Use `.local/` (na raiz) exclusivamente para ambientes locais, execuções de teste, arquivos temporários e recursos não versionáveis. Ela consta no `.gitignore` como `/.local/` e não deve ser versionada. Não grave ali artefatos que o projeto precisa manter (planos, requisitos, ADRs, pareceres, código ou testes versionados); esses seguem a estrutura acima. Antes de criar ou usar `.local/`, o agente que a utiliza confirma que `/.local/` consta no `.gitignore` e que nada dessa pasta está rastreado (por exemplo, `git check-ignore -v .local/` e `git ls-files .local`); se algo estiver rastreado, informa o superior em vez de removê-lo por conta própria. Crie a pasta somente quando houver conteúdo real a gravar.
 
 ## Comunicação e contexto
 Delegue com a ferramenta `Agent`, usando `subagent_type` igual ao nome exato do perfil autorizado. O subagente roda em contexto próprio e só dispõe das instruções do projeto e do `prompt` de delegação; nunca presuma histórico recebido. Use contexto isolado, sem fork nem herança de histórico (equivalente ao modo de contexto isolado do Codex), salvo autorização expressa e pertinente do usuário. Na dúvida, delimite; jamais amplie acesso por economia. Não presuma cache nem estabeleça limiar arbitrário. No `prompt`, informe tarefa, autoridade, restrições, requisitos/decisões, fontes/versões, dependências, limites, critérios de retorno e dúvidas pertinentes. Confira os subagentes efetivamente disponíveis sem consultas redundantes; se o perfil exato não estiver disponível, não substitua por agente genérico nem invente argumentos. Informe impedimento. Justifique a modalidade (contexto isolado) no registro de delegação aplicável.

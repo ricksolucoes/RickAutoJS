@@ -34,7 +34,7 @@ Os agentes devem ser instalados no próprio projeto em que serão utilizados. Pa
 
 Caso o projeto já possua um arquivo `AGENTS.md` ou `CLAUDE.md`, incorpore as novas instruções ao conteúdo existente em vez de sobrescrevê-lo.
 
-O `STRUCTURE.md` define em quais pastas os agentes gravam planos, requisitos, ADRs, especificações, pareceres e evidências, e qual agente é titular de cada artefato. Se o projeto já tem uma convenção de pastas, ajuste o arquivo para refletir essa convenção; assim não é preciso informar os locais no prompt.
+O `STRUCTURE.md` define em quais pastas os agentes gravam planos, requisitos, ADRs, especificações, pareceres e evidências, e qual agente é titular de cada artefato. Também reserva a pasta `.local/`, na raiz do projeto, para ambientes locais descartáveis, execuções de teste e arquivos temporários; ela consta no `.gitignore` e nunca é versionada. Se o projeto já tem uma convenção de pastas, ajuste o arquivo para refletir essa convenção; assim não é preciso informar os locais no prompt.
 
 ### Pré-requisitos
 

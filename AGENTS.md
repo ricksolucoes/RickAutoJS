@@ -32,7 +32,10 @@ docs/
 source/                     código; fronteiras por ADR do Blueprint e workspaces do Forge
 ├── apps/                   landing, admin, portal e api
 └── packages/               db
+.local/                     ambientes locais, testes, temporários e recursos não versionáveis; ignorada pelo Git (/.local/ no .gitignore)
 ```
+
+Use `.local/` (na raiz) exclusivamente para ambientes locais, execuções de teste, arquivos temporários e recursos não versionáveis. Ela consta no `.gitignore` como `/.local/` e não deve ser versionada. Não grave ali artefatos que o projeto precisa manter (planos, requisitos, ADRs, pareceres, código ou testes versionados); esses seguem a estrutura acima. Antes de criar ou usar `.local/`, o agente que a utiliza confirma que `/.local/` consta no `.gitignore` e que nada dessa pasta está rastreado (por exemplo, `git check-ignore -v .local/` e `git ls-files .local`); se algo estiver rastreado, informa o superior em vez de removê-lo por conta própria. Crie a pasta somente quando houver conteúdo real a gravar.
 
 ## Comunicação e contexto
 Selecione explicitamente `fork_turns` por delegação no MultiAgent V2: use `"none"` se houver histórico irrelevante, acesso não autorizado ou incerto, ou se um handoff suficiente evitar contexto excedente. Use `"all"` quando todo o histórico a transmitir for autorizado e pertinente e a continuidade compartilhada justificar a herança (por exemplo, evitar reconstrução de decisões ou favorecer prefixo estável). Na dúvida, delimite; jamais amplie acesso por economia. Não presuma cache nem estabeleça limiar arbitrário. Use o perfil autorizado; em `message`, informe tarefa, autoridade, restrições, requisitos/decisões, fontes/versões, dependências, limites, critérios de retorno e dúvidas pertinentes; não presuma histórico recebido. Confira o esquema disponível sem consultas redundantes; se não suportar a opção, não invente argumentos nem use herança não autorizada. Informe impedimento. Justifique a modalidade no registro de delegação aplicável.
